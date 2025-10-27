@@ -1,0 +1,40 @@
+<nav class="navbar">
+    <div class="container">
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <i class="fas fa-dumbbell"></i>
+            GymFit Pro
+        </a>
+        
+        <ul class="navbar-menu">
+            <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a></li>
+            
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'dashboard' %}"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="{% url 'membership_plans' %}"><i class="fas fa-tag"></i> Plans</a></li>
+                
+                {% if user.is_staff_or_admin %}
+                    <li><a href="{% url 'walkin_purchase' %}"><i class="fas fa-cash-register"></i> Walk-in</a></li>
+                    <li><a href="{% url 'members_list' %}"><i class="fas fa-users"></i> Members</a></li>
+                {% endif %}
+                
+                {% if user.is_admin %}
+                    <li><a href="{% url 'reports' %}"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="{% url 'audit_trail' %}"><i class="fas fa-history"></i> Audit</a></li>
+                {% endif %}
+                
+                <li>
+                    <span class="navbar-user">
+                        <i class="fas fa-user-circle"></i>
+                        {{ user.get_full_name|default:user.username }}
+                        <span class="badge badge-{{ user.role }}">{{ user.role }}</span>
+                    </span>
+                </li>
+                <li><a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            {% else %}
+                <li><a href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                <li><a href="{% url 'register' %}" class="btn-gold"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>

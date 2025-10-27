@@ -1,0 +1,71 @@
+<!-- Base template for dashboard pages with sidebar -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard - GymFit Pro{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'gym_app/css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/components/buttons.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/components/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/components/forms.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/components/badges.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/components/tables.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/components/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/layouts/dashboard.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="has-sidebar">
+    <!-- Sidebar Overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Sidebar -->
+    {% include 'gym_app/components/sidebar.html' %}
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Top Navbar -->
+        <div class="top-navbar">
+            <div class="top-navbar-left">
+                <button class="mobile-menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+            </div>
+            <div class="top-navbar-right">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        {% include 'gym_app/components/messages.html' %}
+
+        <!-- Main Content -->
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        {% include 'gym_app/components/footer.html' %}
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{% static 'gym_app/js/main.js' %}"></script>
+    <script src="{% static 'gym_app/js/components/sidebar.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

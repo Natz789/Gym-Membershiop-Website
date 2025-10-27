@@ -1,0 +1,12 @@
+{% comment %}
+Usage: {% include 'gym_app/components/cards/stat_card.html' with icon="users" color="blue" value="100" label="Active Members" %}
+{% endcomment %}
+<div class="stat-card">
+    <div class="stat-icon {{ color }}">
+        <i class="fas fa-{{ icon }}"></i>
+    </div>
+    <div class="stat-info">
+        <h3>{{ value }}</h3>
+        <p>{{ label }}</p>
+    </div>
+</div>

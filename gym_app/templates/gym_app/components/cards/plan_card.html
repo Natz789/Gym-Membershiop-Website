@@ -1,0 +1,36 @@
+{% comment %}
+Usage: {% include 'gym_app/components/cards/plan_card.html' with plan=plan show_subscribe=True %}
+{% endcomment %}
+<div class="plan-card">
+    <div class="plan-icon">
+        <i class="fas fa-{% if plan.duration_days <= 30 %}calendar-day{% elif plan.duration_days <= 90 %}calendar-week{% else %}calendar-alt{% endif %}"></i>
+    </div>
+    
+    <h3 class="plan-name">{{ plan.name }}</h3>
+    
+    <div class="plan-price">
+        ₱{{ plan.price }}
+        <small>/ {{ plan.duration_days }} days</small>
+    </div>
+    
+    <div class="plan-duration">
+        <i class="fas fa-clock"></i> {{ plan.duration_days }} Days Access
+    </div>
+    
+    <p class="plan-description">
+        {{ plan.description|default:"Full access to all gym facilities and equipment." }}
+    </p>
+    
+    {% if show_subscribe %}
+        {% if user.is_authenticated and user.role == 'member' %}
+            <a href="{% url 'subscribe_plan' plan.id %}" class="btn btn-gold">
+                <i class="fas fa-shopping-cart"></i> Subscribe Now
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn btn-primary">
+                <i class="fas fa-sign-in-alt"></i> Login to Subscribe
+            </a>
+        {% endif %}
+    {% endif %}
+</div>
+

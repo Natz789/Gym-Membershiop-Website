@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Authentication - GymFit Pro{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'gym_app/css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/components/buttons.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/components/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/components/forms.css' %}">
+    <link rel="stylesheet" href="{% static 'gym_app/css/layouts/auth.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="auth-page">
+    <!-- Simple Header -->
+    <header class="auth-header">
+        <a href="{% url 'home' %}" class="auth-logo">
+            <i class="fas fa-dumbbell"></i>
+            <span>GymFit Pro</span>
+        </a>
+    </header>
+
+    <!-- Messages -->
+    {% include 'gym_app/components/messages.html' %}
+
+    <!-- Main Content -->
+    <main class="auth-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="auth-footer">
+        <p>&copy; 2024 GymFit Pro. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{% static 'gym_app/js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
